@@ -4,7 +4,8 @@ const crypto = require('crypto');
 const bodyParser = require('body-parser');
 
 const app = express();
-app.use(bodyParser.json());
+const BODY_LIMIT = process.env.HMAC_BODY_LIMIT || '10mb';
+app.use(bodyParser.json({ limit: BODY_LIMIT }));
 
 app.post('/hmac', (req, res) => {
   const { message, secret, algorithm } = req.body;
@@ -25,5 +26,5 @@ app.post('/hmac', (req, res) => {
 
 const PORT = process.env.PORT || 3010;
 app.listen(PORT,'0.0.0.0', () => {
-  console.log(`HMAC server listening on port ${PORT}`);
+  console.log(`HMAC server listening on port ${PORT} (body limit: ${BODY_LIMIT})`);
 });
